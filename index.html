@@ -81,7 +81,7 @@
         }
 
         .accordion-content.active {
-            max-height: 500px;
+            max-height: 600px;
             opacity: 1;
             margin-top: 1.5rem;
             padding-top: 1rem;
@@ -128,28 +128,7 @@
 
     <!-- Main Content -->
     <main class="flex-grow max-w-6xl mx-auto px-6 pb-24 w-full">
-        <!-- Bonus Section -->
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
-            <div class="bg-white/5 backdrop-blur-xl border border-white/10 rounded-2xl p-6 flex items-center gap-6">
-                <div class="p-4 bg-orange-500/20 rounded-xl text-orange-400">
-                    <i class="fas fa-utensils text-2xl"></i>
-                </div>
-                <div>
-                    <h2 class="text-xl font-bold text-white">Recetas Visuales</h2>
-                    <p class="text-white/70 text-sm">Escanea tu refrigerador y obtén menús personalizados.</p>
-                </div>
-            </div>
-            <div class="bg-white/5 backdrop-blur-xl border border-white/10 rounded-2xl p-6 flex items-center gap-6">
-                <div class="p-4 bg-cyan-500/20 rounded-xl text-cyan-400">
-                    <i class="fas fa-search text-2xl"></i>
-                </div>
-                <div>
-                    <h2 class="text-xl font-bold text-white">Investigación Pro</h2>
-                    <p class="text-white/70 text-sm">Desglosa conceptos complejos con prompts avanzados.</p>
-                </div>
-            </div>
-        </div>
-
+        
         <!-- Activities Grid -->
         <div id="activities-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             <!-- Cargado dinámicamente con JS -->
@@ -182,6 +161,22 @@
 
     <script>
         const activities = [
+            {
+                title: "Recetas Visuales",
+                icon: "fa-utensils",
+                color: "orange",
+                description: "Convierte una simple foto de tu refrigerador en un menú gourmet personalizado.",
+                details: "Captura el interior de tu despensa o refrigerador. La IA analiza los ingredientes visibles y sugiere recetas paso a paso que puedes cocinar hoy mismo.",
+                valueAdded: "Reducción drástica del desperdicio de alimentos y ahorro de tiempo en la decisión de '¿qué vamos a comer?'."
+            },
+            {
+                title: "Investigación Pro",
+                icon: "fa-search",
+                color: "cyan",
+                description: "Desglosa conceptos científicos o técnicos complejos mediante ingeniería de prompts.",
+                details: "Usa prompts estructurados para pedir analogías, resúmenes jerárquicos y mapas conceptuales sobre temas densos como física cuántica o leyes fiscales.",
+                valueAdded: "Acelera la curva de aprendizaje en temas nuevos y permite una comprensión profunda sin necesidad de leer manuales técnicos de cientos de páginas."
+            },
             {
                 title: "Planificación de Viajes",
                 icon: "fa-plane",
@@ -238,7 +233,7 @@
                                     ${activity.title}
                                 </h3>
                             </div>
-                            <button onclick="toggleAccordion(${index})" class="p-2 rounded-full hover:bg-slate-800 transition-all duration-300 text-slate-500">
+                            <button onclick="toggleAccordion(${index})" class="p-2 rounded-full hover:bg-slate-800 transition-all duration-300 text-slate-500 focus:outline-none">
                                 <i id="chevron-${index}" class="fas fa-chevron-down chevron-icon"></i>
                             </button>
                         </div>
@@ -276,9 +271,6 @@
             const content = document.getElementById(`content-${index}`);
             const chevron = document.getElementById(`chevron-${index}`);
             
-            // Cerrar otros si se prefiere (opcional)
-            // document.querySelectorAll('.accordion-content').forEach((el, i) => { if(i !== index) el.classList.remove('active'); });
-
             content.classList.toggle('active');
             chevron.classList.toggle('rotated');
         }
